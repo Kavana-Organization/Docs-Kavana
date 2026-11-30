@@ -172,3 +172,13 @@ Seluruh rute di bawah ini bersumber langsung dari `MENU_CONFIG` pada `src/lib/co
 
 - **Pelaksana Implementasi:** Main Implementation Agent (`conversation://814df6af-9729-4f31-a3a5-52ccb0d78ccb`)
 - **Auditor Independen (1x Final Review):** Independent PRD v1.2 Compliance Reviewer (`conversation://21c025e8-8eac-40a4-846a-fcf184aa537f`) — **VERDICT: APPROVED (0 Blocking Defects)** across `DoD-F1` through `DoD-F6`.
+
+---
+
+## 7. Addendum (30 November 2026) — Editorial Landing Page, Horizontal GSAP Timeline, & Unified Auth
+
+Setelah sign-off Fase 1–6 dashboard internal, wajah publik (`/`) dan halaman autentikasi (`/login`, `/register`, `/forgot-password`) ditingkatkan menjadi satu kesatuan **Kavana Editorial Academic System** tanpa mengubah satu pun file backend maupun file yang dibekukan oleh `scripts/ui-guard.mjs`:
+
+1. **Palet Warna Bebas Kuning/Emas (`KAVANA_TTL_PALETTE`):** Mengadopsi kombinasi *Cool Slate* (`hsl(210 33% 98%)`), *Paper White* (`hsl(0 0% 100%)`), *ULBI Deep Navy* (`hsl(215 38% 14%)` & `hsl(213 45% 22%)`), *Sky-Sapphire* (`hsl(213 65% 36%)`), dan *Academic Emerald* (`hsl(158 52% 30%)`).
+2. **Arsitektur 10 Seksi Mobile-First & Horizontal GSAP Timeline (`src/components/ui/timeline.jsx`):** Memvisualisasikan 8 tahapan akademik resmi D4TI ULBI pada komponen 2-baris horizontal scroll-pinned berbasis GSAP (`ScrollTrigger` + `SplitText`) yang bebas tumpang-tindih di desktop dan bebas terpotong di mobile, dilengkapi interactive 3D hero bezel, simulator kelayakan 8 sesi sidang, sticky 3-scene stage, tab peran sivitas akademika, SVG Dial `72-tick`, dan *giant rising wordmark* `KAVANA`.
+3. **Penyelarasan Halaman Login, Registrasi, & Lupa Password (`src/components/auth/auth-editorial-shell.jsx`):** Menghadirkan bar identitas `/D4TI.png` + `Kavana`, panel showcase kiri *ULBI Deep Navy* di desktop, kartu form kertas putih bersih dengan dukungan penuh mode `.dark` (WCAG AA), serta tombol utama pill (`rounded-full`) yang menyambung mulus dari CTA Landing Page.

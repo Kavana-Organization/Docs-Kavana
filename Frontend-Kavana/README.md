@@ -29,12 +29,15 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_cloudflare_turnstile_site_key
 
 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` wajib diisi jika backend mengaktifkan `TURNSTILE_ENABLED=true`, karena login akan mengirim `turnstile_token` ke backend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Proyek ini menggunakan [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) untuk memuat **Public Sans** dan **JetBrains Mono** secara lokal.
 
-## UI/UX & Wireframes
+## Dokumentasi Desain & UI/UX
 
-- [Spesifikasi Wireframe Lo-Fi (Paper Sketch)](./WIREFRAME_LOFI_KAVANA.md) - Panduan dan diagram layout ASCII low-fidelity untuk Landing Page, Auth, dan Dashboard semua role.
-- [Visual Wireframe Interaktif](./kavana_lofi_wireframes.html) - Simulator sketsa kertas tulisan tangan interaktif (bisa dibuka langsung di browser).
+- [Sistem Desain & Arsitektur UI/UX (`DESIGN.md`)](./DESIGN.md) — Spesifikasi token desain, dashboard 7 peran, dan sistem editorial publik & autentikasi.
+- [Spesifikasi Desain Editorial Landing & Auth](./specs/2026-11-30-teal-treasury-landing-design.md) — Dokumentasi lengkap palet Cool Slate + ULBI Deep Navy (`KAVANA_TTL_PALETTE`), arsitektur 10 seksi mobile-first, Horizontal GSAP `<Timeline />`, dan `AuthEditorialShell`.
+- [Laporan Implementasi PRD v1.2](./LAPORAN_IMPLEMENTASI_PRD_v1.2.md) — Bukti kepatuhan Fase 1–6 dan addendum penyelarasan publik/auth.
+- [Spesifikasi Wireframe Lo-Fi (Paper Sketch)](./WIREFRAME_LOFI_KAVANA.md)
+- [Visual Wireframe Interaktif](./kavana_lofi_wireframes.html)
 - [Audit UI/UX Lengkap](./UI_UX_AUDIT.md)
 - [Audit UI/UX Ringkas](./UI_UX_AUDIT_RINGKAS.md)
 

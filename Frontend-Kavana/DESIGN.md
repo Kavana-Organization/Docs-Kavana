@@ -1,9 +1,9 @@
 # Kavana Design System & UI/UX Architecture (`DESIGN.md`)
 
 > **Product:** KAVANA — Sistem Bimbingan Online untuk Proyek dan Internship Mahasiswa (D4 Teknik Informatika, ULBI)  
-> **PRD Reference:** `PRD_Rombak_Desain_UI_UX_KAVANA_v1.2.md` (Versi 1.2 · 17 Nov 2026 · Pemilik: Renzip)  
+> **PRD Reference:** `PRD_Rombak_Desain_UI_UX_KAVANA_v1.2.md` & `specs/2026-11-30-teal-treasury-landing-design.md` (Diperbarui: 30 Nov 2026)  
 > **Codebase Scope:** `Frontend-Kavana/src/app`, `Frontend-Kavana/src/components`, `Frontend-Kavana/src/lib`  
-> **Tech Stack:** Next.js 16 (App Router, React 19), Tailwind CSS v4 (`@theme inline`), Radix UI (`radix-ui`), Class Variance Authority (`cva`), Framer Motion, Recharts, Lucide React, Sonner
+> **Tech Stack:** Next.js 16 (App Router, React 19), Tailwind CSS v4 (`@theme inline`), Radix UI (`radix-ui`), Class Variance Authority (`cva`), GSAP (`ScrollTrigger` + `SplitText`), Framer Motion, Recharts, Lucide React, Sonner
 
 ---
 
@@ -143,3 +143,35 @@ Self-hosted via `next/font/google` in `src/app/layout.js`:
   - Content max-width: `1280px` (`max-w-[1280px]`); tables and calendars expand full-width within the container.
   - Page padding: `24px` desktop (`lg:px-6 lg:py-6`), `16px` mobile (`px-4 py-4`).
   - Tested across all 6 required viewports: **`1366x768`**, **`1440x900`**, **`1920x1080`**, **`1024x768`**, **`768x1024`**, and **`390x844`** (plus `320px` narrow mobile guard) with zero body horizontal overflow (`DIM-1`).
+
+---
+
+## 5. Public Editorial Landing & Unified Auth System (`/` · `/login` · `/register` · `/forgot-password`)
+
+Untuk halaman publik dan gerbang autentikasi, KAVANA menggunakan **Editorial Academic System (`KAVANA_TTL_PALETTE`)** yang dirancang dengan disiplin **mobile-first** dan **0% warna kuning/emas/krem hangat** maupun **0% ungu/violet**:
+
+### 5.1 Palet Warna Publik & Autentikasi (`src/components/landing/teal-treasury-styles.js`)
+
+| Peran Visual | Token CSS | Nilai (`hsl`) | Penggunaan |
+| :--- | :--- | :--- | :--- |
+| **Page Canvas** | `--ttl-page` | `hsl(210 33% 98%)` | Kanvas utama *Cool Slate White* pada `/`, `/login`, `/register`, `/forgot-password` |
+| **Paper Surface** | `--ttl-paper` | `hsl(0 0% 100%)` | Kartu form autentikasi, navbar sticky, interactive bezel, & panel tahapan |
+| **Primary Ink** | `--ttl-ink` | `hsl(215 32% 12%)` | Judul editorial, label input, dan teks utama (`> 15:1` kontras) |
+| **Secondary Ink** | `--ttl-muted` | `hsl(215 16% 38%)` | Keterangan tahapan, metadata, dan teks bantuan (`>= 4.5:1` WCAG AA) |
+| **Structural Rule** | `--ttl-rule` | `hsl(214 24% 88%)` | Garis pemisah `1px`, batas kartu, dan bingkai input |
+| **Deep Navy Block** | `--ttl-deep` | `hsl(215 38% 14%)` | Blok `#luaran`, kartu Dial `72-tick`, kartu Resource, & panel kiri halaman Auth |
+| **Primary CTA** | `--ttl-accent` | `hsl(213 45% 22%)` | Tombol utama berbentuk pill (`rounded-full`) *ULBI Deep Navy* |
+| **Editorial Highlight** | `--ttl-gold` | `hsl(213 65% 36%)` | Sorotan kata kunci *Sky-Sapphire*, garis waktu aktif, & progress hairline |
+| **Bright Highlight** | `--ttl-gold-bright` | `hsl(204 82% 72%)` | Sorotan *Sky-Sapphire* terang di atas permukaan gelap `--ttl-deep` |
+| **Soft Surface Pill** | `--ttl-lilac` | `hsl(212 36% 93%)` | Chip tahapan (`Tahap 01..08`), tombol sekunder `Masuk Sistem`, & badge peran |
+| **Verified Emerald** | `--ttl-good` | `hsl(158 52% 30%)` | Indikator tervalidasi (`ACC`, tanda tangan QR aktif, syarat 8 sesi terpenuhi) |
+
+### 5.2 Komponen Utama Halaman Publik (`/`)
+1. **Sticky Editorial Navbar (`.ttl-nav`):** Tinggi `68px` desktop / `60px` mobile, permukaan solid anti-tabrakan teks, identitas `/D4TI.png` + `Kavana`, tombol pill satu baris `Masuk Sistem` (`.ttl-nav-login`), dan *scroll-progress hairline* `2px`.
+2. **Hero & Interactive Academic Bezel (`src/components/landing/ttl-hero-dashboard.jsx`):** Judul `Public Sans` dengan *line-mask reveal*, dua CTA berdampingan di atas *fold* mobile, serta simulasi dashboard 3 tampilan (`Ringkasan`, `Simulasi Logbook`, `Riwayat Aktivitas`) lengkap dengan screenshot asli `/landing/mahasiswa.png`.
+3. **2-Row Horizontal Scroll-Pinned Timeline (`src/components/ui/timeline.jsx`):** Menggunakan GSAP `ScrollTrigger` + `SplitText` untuk memvisualisasikan **8 tahapan akademik resmi** (`Registrasi`, `Track`, `Proposal`, `Validasi`, `Bimbingan 8 sesi`, `Laporan`, `Sidang`, `Revisi`) pada dua baris mendatar yang terkunci tepat di bawah tinggi navbar (`sticky top-[68px]` desktop / `max-md:top-[60px]` mobile) dengan kontainer `w-max shrink-0` agar bebas tumpang-tindih di desktop dan bebas terpotong di mobile.
+4. **Simulator Kelayakan Sidang, Sticky 3-Scene Stage, & Tab Peran (`ttl-sections.jsx`, `ttl-feature-scenes.jsx`):** Slider interaktif pemenuhan syarat minimal 8 sesi logbook, panggung 3 adegan operasional, tab peran (`Mahasiswa`, `Dosen`, `Pengelola Prodi`) dengan tangkapan layar asli, stepper beban kohort, SVG Dial `72-tick`, dan *giant rising wordmark* `KAVANA`.
+
+### 5.3 Penyelarasan Gerbang Autentikasi (`src/components/auth/auth-editorial-shell.jsx`)
+- **Kontinuitas Visual:** `/login`, `/register`, dan `/forgot-password` dibungkus oleh `AuthEditorialShell` sehingga mewarisi kanvas Cool Slate, bar identitas `/D4TI.png` + `Kavana`, panel showcase kiri *ULBI Deep Navy* (`--ttl-deep`) di desktop dengan ringkasan alur 8 tahap & validasi QR, serta tombol utama pill (`rounded-full`) tanpa mengubah satu pun logika API, validasi Zod, Cloudflare Turnstile, Device Lock, atau alur 6-digit OTP.
+- **Dukungan Terang & Gelap (WCAG AA):** Seluruh permukaan dan teks pada `AuthEditorialShell` beradaptasi otomatis pada mode `.dark` dan diverifikasi lulus `@axe-core/playwright` (`0` pelanggaran serius/kritis), target sentuh `>= 44px` pada layar sentuh, serta urutan fokus keyboard deterministik.

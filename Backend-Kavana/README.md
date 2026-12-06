@@ -69,7 +69,7 @@ DB_NAME=bimbingan_online
 
 # JWT
 JWT_SECRET=your-secret-key
-JWT_EXPIRES_IN=7d
+JWT_EXPIRES_IN=12h
 
 # Admin (hardcoded)
 ADMIN_EMAIL=admin@example.com

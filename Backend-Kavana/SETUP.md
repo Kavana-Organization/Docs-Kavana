@@ -1,5 +1,7 @@
 # Panduan Setup
 
+> Panduan awal ini menyimpan contoh endpoint lama. Gunakan [onboarding lokal](../ONBOARDING_LOKAL.md) dan [panduan skema](SKEMA_DAN_MIGRASI.md) untuk instalasi saat ini.
+
 ## Prasyarat
 - Node.js terinstal (versi 14+)
 - MySQL server berjalan
@@ -8,11 +10,11 @@
 ## Setup Database
 
 1. Buka MySQL client atau workbench
-2. Jalankan script SQL di `database.sql`:
+2. Jalankan script SQL di `bimbingan_online.sql`:
    ```
-   source database.sql;
+   source bimbingan_online.sql;
    ```
-   Atau copy-paste isi database.sql ke MySQL
+   Atau copy-paste isi bimbingan_online.sql ke MySQL
 
 3. Verifikasi database sudah dibuat:
    ```
@@ -45,7 +47,7 @@
 npm install          # Install dependencies
 npm start           # Start production server
 # atau
-npm run dev         # Start development with nodemon (jika tersedia)
+npm run dev         # Start local.js
 ```
 
 Server akan berjalan di `http://localhost:3000`

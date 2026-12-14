@@ -1,5 +1,7 @@
 # Bimbingan Online API
 
+> Referensi API generasi awal. Untuk menjalankan checkout sekarang, ikuti [onboarding lokal](../ONBOARDING_LOKAL.md). Untuk endpoint terkini, gunakan Swagger yang dihasilkan backend saat DOCS_ENABLED aktif.
+
 Backend API untuk Sistem Bimbingan Online D4 Teknik Informatika ULBI.
 
 ## 🚀 Fitur

@@ -1,5 +1,7 @@
 # Docker Setup Guide untuk Kavana
 
+> Referensi konfigurasi Docker awal. Gunakan [onboarding lokal](../ONBOARDING_LOKAL.md) untuk build context dan env file saat ini.
+
 ## 📋 Prerequisites
 
 - Docker Engine 20.10+

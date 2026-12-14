@@ -1,5 +1,7 @@
 # Selenium Testing Automation untuk Kavana - COMPLETE SETUP GUIDE
 
+> Referensi Selenium awal. Gunakan [panduan QA](QA_WORKFLOW.md) untuk path, perintah, dan konfigurasi target saat ini.
+
 ## ✅ Apa yang Sudah Dibuat
 
 Testing automation suite LENGKAP dengan 14 test cases:

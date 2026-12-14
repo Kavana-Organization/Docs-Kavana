@@ -1,5 +1,7 @@
 # Kavana Selenium WebDriver Testing Automation
 
+> Referensi Selenium awal. Gunakan [panduan QA](QA_WORKFLOW.md) untuk path, perintah, dan konfigurasi target saat ini.
+
 **Status**: ✅ Configuration Complete - Ready for Testing  
 **Version**: 1.0.0  
 **Last Updated**: 2026-07-06

@@ -1,5 +1,7 @@
 # Konfigurasi Selenium WebDriver Testing untuk Kavana
 
+> Referensi Selenium awal. Gunakan [panduan QA](QA_WORKFLOW.md) untuk path, perintah, dan konfigurasi target saat ini.
+
 ## 1. File Konfigurasi Utama
 
 ### 1.1. `.env` (Environment Variables)

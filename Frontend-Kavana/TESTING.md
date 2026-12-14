@@ -1,5 +1,7 @@
 # Automated Testing Kavana
 
+> Referensi pengujian awal. Lihat [panduan QA](../Test-Kavana/QA_WORKFLOW.md) untuk target, perintah, dan project Playwright saat ini.
+
 Dokumentasi ini menjelaskan setup Playwright untuk alpha testing aplikasi Kavana. Frontend berada di repository ini, sedangkan backend berada di repository berbeda dan dites melalui URL deploy.
 
 ## Target Environment

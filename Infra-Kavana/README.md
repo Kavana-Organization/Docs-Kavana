@@ -1,5 +1,7 @@
 # Kavana Infrastructure
 
+> Referensi konfigurasi awal. Gunakan [onboarding lokal](../ONBOARDING_LOKAL.md) dan [panduan deployment](DEPLOYMENT_DAN_PEMULIHAN.md) untuk perintah dan mode Compose yang tersedia saat ini.
+
 Repository ini berisi seluruh konfigurasi Docker dan infrastruktur untuk project **Kavana** - platform bimbingan online.
 
 > ⚠️ **Private Repository** - Hanya untuk tim developer Kavana. Jangan di-share ke publik.

@@ -1,3 +1,7 @@
+# Frontend Kavana
+
+> README awal dari template Next.js. Mulai dari [onboarding lokal](../ONBOARDING_LOKAL.md) untuk menjalankan frontend Kavana.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started

@@ -1,5 +1,7 @@
 # Setup Testing Automation untuk Kavana
 
+> Referensi Selenium awal. Gunakan [panduan QA](QA_WORKFLOW.md) untuk path, perintah, dan konfigurasi target saat ini.
+
 ## Langkah 1: Install Dependencies
 ```bash
 cd selenium-tests

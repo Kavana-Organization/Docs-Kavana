@@ -1,5 +1,7 @@
 # Docker Configuration Summary for Kavana
 
+> Ringkasan konfigurasi historis. Lihat [peta deployment saat ini](DEPLOYMENT_DAN_PEMULIHAN.md).
+
 **Status**: ✅ Complete
 **Date**: 2026-07-06
 **Updated**: 2026-07-10 (dipindahkan ke Infrastructure/)

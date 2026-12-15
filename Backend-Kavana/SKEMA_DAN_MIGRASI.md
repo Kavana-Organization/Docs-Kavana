@@ -19,19 +19,34 @@ Untuk instalasi tanpa Docker, buat basis data lokal sesuai `DB_NAME`. Buka klien
 
 Gunakan `snake_case` dan sebutkan entitas pemilik ID. Primary key memakai `id_<entitas>`. Foreign key baru memakai nama yang sama bila hanya ada satu relasi ke entitas tersebut. Bila ada beberapa, tambahkan perannya, misalnya `id_dosen_pembimbing` dan `id_dosen_penguji`. Gunakan alias SQL saat mengembalikan nama lama yang sudah menjadi kontrak API. Pertahankan nama tabel dan kolom milik Better Auth sesuai kontrak adapter.
 
-| Tabel | Primary key baku | Status |
+| Tabel | Primary key baku | Migrasi |
 | --- | --- | --- |
-| `mahasiswa` | `id_mahasiswa` | Migrasi 037 |
-| `dosen` | `id_dosen` | Perlu migrasi dan pembaruan dependensi |
-| `kelompok` | `id_kelompok` | Perlu migrasi dan pembaruan dependensi |
-| `jadwal_proyek` | `id_jadwal_proyek` | Perlu migrasi dan pembaruan dependensi |
-| `mahasiswa_track_enrollments` | `id_enrollment` | Perlu migrasi dan pembaruan dependensi |
-| `bimbingan` | `id_bimbingan` | Perlu migrasi dan pembaruan dependensi |
-| `laporan_sidang` | `id_laporan_sidang` | Perlu migrasi dan pembaruan dependensi |
-| `sidang` | `id_sidang` | Perlu migrasi dan pembaruan dependensi |
-| `revisi_sidang` | `id_revisi_sidang` | Perlu migrasi dan pembaruan dependensi |
-| `proyek_luaran` | `id_luaran` | Perlu migrasi dan pembaruan dependensi |
-| `proyek_luaran_submission` | `id_pengumpulan_luaran` | Perlu migrasi dan pembaruan dependensi |
+| `mahasiswa` | `id_mahasiswa` | 037 |
+| `app_notifications` | `id_notifikasi` | 038 |
+| `audit_logs` | `id_log_audit` | 038 |
+| `auth_trackers` | `id_pelacakan_auth` | 038 |
+| `bimbingan` | `id_bimbingan` | 038 |
+| `bimbingan_signature` | `id_tanda_tangan_bimbingan` | 038 |
+| `developer_devices` | `id_perangkat_developer` | 038 |
+| `dosen` | `id_dosen` | 038 |
+| `dosen_pembimbing` | `id_dosen_pembimbing` | 038 |
+| `dosen_role` | `id_peran_dosen` | 038 |
+| `email_log` | `id_log_email` | 038 |
+| `jadwal_proyek` | `id_jadwal_proyek` | 038 |
+| `kelompok` | `id_kelompok` | 038 |
+| `kelompok_undangan` | `id_undangan_kelompok` | 038 |
+| `koordinator` | `id_koordinator` | 038 |
+| `laporan_sidang` | `id_laporan_sidang` | 038 |
+| `mahasiswa_track_enrollments` | `id_enrollment` | 038 |
+| `otp_codes` | `id_otp` | 038 |
+| `penguji` | `id_penguji` | 038 |
+| `proyek_luaran` | `id_luaran` | 038 |
+| `proyek_luaran_submission` | `id_pengumpulan_luaran` | 038 |
+| `revisi_sidang` | `id_revisi_sidang` | 038 |
+| `role` | `id_peran` | 038 |
+| `sidang` | `id_sidang` | 038 |
+| `sidang_penguji` | `id_penugasan_penguji` | 038 |
+| `user_profile_photos` | `id_foto_profil` | 038 |
 
 ### Migrasi 037 untuk mahasiswa
 
@@ -48,6 +63,17 @@ ALTER TABLE mahasiswa RENAME COLUMN id_mahasiswa TO id, ALGORITHM=INPLACE;
 ```
 
 Sebelum menghapus alias pada tahap lanjutan, audit query, seed, skrip operasional, ekspor, dan integrasi yang membaca `mahasiswa.id`. Nama foreign key lama seperti `mahasiswa_id` tetap berlaku sampai migrasi untuk tabel pemiliknya siap.
+
+### Migrasi 038 untuk tabel Kavana lainnya
+
+[Migrasi 038](../../nggk-tau-ini-apa/migrations/038_normalisasi_primary_key_kavana.sql) mengganti primary key 25 tabel pada daftar di atas. Empat tabel adapter Better Auth memakai nama primary key sesuai kontrak library. Foreign key MySQL otomatis mengikuti primary key yang diganti. Nama kolom FK pada tabel anak dan properti API tetap kompatibel. Kolom virtual `id` berindeks melayani query lama sampai pemakainya dipindahkan ke nama baru.
+
+1. Pastikan skema 037 aktif, deploy backend yang menerima kedua versi skema, dan buat backup yang mencakup trigger. Cocokkan sebelas definisi trigger pada skema produksi dengan skema yang diuji, terutama trigger sinkronisasi dosen.
+2. Jeda semua klien aplikasi selama migrasi. Jalankan 038 lewat klien `mysql` dengan akun yang dapat menjalankan DDL, membuat dan menghapus routine migrasi, serta membuat trigger Kavana.
+3. Periksa 26 primary key yang sudah dinormalisasi, foreign key tujuan, alias, dan trigger. Uji penulisan dosen dan penugasan koordinator di lingkungan uji untuk memastikan tabel mirror tersinkronisasi.
+4. Jika satu DDL gagal, periksa skema dan ulangi migrasi dengan trafik tetap dijeda. Jika perlu kembali ke skema sebelum 038, gunakan [skrip rollback 038](../../nggk-tau-ini-apa/migrations/rollback/038_normalisasi_primary_key_kavana.sql) dalam jendela yang sama, lalu verifikasi trigger dan foreign key sebelum membuka trafik.
+
+Untuk backup yang dapat dipulihkan, gunakan `mysqldump` melalui runbook infra. Kolom virtual seperti alias `id` dan `aktif_pengundang` boleh ada di definisi tabel dan harus dikeluarkan dari daftar kolom `INSERT`. Jika export HeidiSQL memasukkan nilai eksplisit pada kolom virtual, buat export baru memakai jalur backup yang diuji.
 
 ## Tambahan untuk ERD
 

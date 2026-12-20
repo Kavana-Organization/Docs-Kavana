@@ -73,6 +73,15 @@ Seeder mencakup lima track. Skenario interaktif utama berada di Proyek 3, sesuai
 2. Setelah perubahan pada tunnel bersama disetujui, hubungkan connector `kavana-tunnel` yang aktif ke jaringan `kavana-demo-ingress` dengan `docker network connect kavana-demo-ingress kavana-tunnel`. Tambahkan hanya published application `api-demo.kavana.my.id` pada tunnel yang sudah ada dengan service `http://kavana-demo-backend:3000`. Jika connector diganti, sambungkan connector baru ke jaringan demo lagi. [Cloudflare Tunnel published applications](https://developers.cloudflare.com/tunnel/get-started/#publish-an-application)
 3. Verifikasi health API demo dan produksi, lalu buka QR dari ponsel memakai jaringan seluler. Coba dua browser terpisah agar dua pengunjung terverifikasi mempunyai ruang yang berbeda.
 
+### Konfigurasi publik yang dipasang
+
+| Endpoint | Konfigurasi |
+| --- | --- |
+| [demo.kavana.my.id](https://demo.kavana.my.id) | Proyek Vercel [`kavana-demo`](https://vercel.com/renzips-projects/kavana-demo), repo Frontend-Kavana, branch `feat/kavana-demo`. Cloudflare DNS-only CNAME `demo` menuju `ee0b0fab937ad7f0.vercel-dns-017.com` sesuai instruksi proyek. |
+| [api-demo.kavana.my.id](https://api-demo.kavana.my.id/health) | CNAME proksi ke tunnel **Kavana Backend**, dengan service tujuan `http://kavana-demo-backend:3000`. Connector aktif terhubung ke `kavana-demo-ingress` di samping jaringan asalnya. |
+
+Jika resolver masih menyimpan jawaban negatif setelah record dibuat, bandingkan dengan resolver publik sebelum mengubah DNS lagi. Permintaan preflight ke API harus mengembalikan `Access-Control-Allow-Origin: https://demo.kavana.my.id`.
+
 ## Reset, pembaruan, dan rollback
 
 - **Akhiri sesi** atau logout menutup ruang pengunjung itu. Sesi kedaluwarsa otomatis sesuai timer. Cleanup berjalan setiap menit dan menunggu request yang sedang berjalan sebelum menghapus basis data dan direktori unggahan sesi.

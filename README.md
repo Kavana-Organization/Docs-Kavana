@@ -7,6 +7,7 @@
 - [Autentikasi dan akses](Backend-Kavana/AUTH_DAN_AKSES.md)
 - [Menjalankan QA Kavana](Test-Kavana/QA_WORKFLOW.md)
 - [Deployment dan pemulihan](Infra-Kavana/DEPLOYMENT_DAN_PEMULIHAN.md)
+- [Deployment demo pameran](docs/DEMO_DEPLOYMENT.md)
 
 [PRD di root workspace](../prd.md) adalah acuan bisnis. Manifest, konfigurasi, dan kode menjadi acuan perilaku yang berjalan.
 

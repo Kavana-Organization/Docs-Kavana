@@ -1,6 +1,6 @@
 # KAVANA MASTER DOCUMENTATION (COMPLETE & UNABRIDGED)
 
-> Dokumen ini berisi kompilasi seluruh dokumentasi, Product Requirement Document (PRD), rencana teknis, arsitektur keamanan, proses bisnis, desain sistem, dan pedoman operasional proyek Kavana (KavanaHub) secara lengkap tanpa ada teks yang dikurangi atau dipersingkat.
+> Kompilasi ini mencakup PRD dan rencana teknis historis. Untuk sidang setelah migrasi 041, gunakan [panduan penilaian sidang per luaran](Backend-Kavana/PENILAIAN_SIDANG.md) jika ada perbedaan dengan arsip.
 
 > **Target Penggunaan:** Sumber basis pengetahuan lengkap untuk AI, NotebookLM, dan referensi kanonikal pengembang.
 
@@ -203,7 +203,7 @@ Luaran Proyek 2:
 - Laporan dengan metodologi riset.
 - Poster.
 
-Upload laporan sidang Proyek 2 menggunakan satu link Google Drive yang dapat berisi seluruh luaran tersebut.
+Untuk Proyek 2, ikuti daftar luaran dan jenis pengiriman pada periode yang dipilih.
 
 ### 8.3 Proyek 3
 
@@ -214,7 +214,7 @@ Luaran Proyek 3:
 - Buku tutorial, bebas memilih penerbit.
 - Poster.
 
-Upload laporan sidang Proyek 3 menggunakan satu link Google Drive yang dapat berisi seluruh luaran tersebut.
+Untuk Proyek 3, ikuti daftar luaran dan jenis pengiriman pada periode yang dipilih.
 
 ### 8.4 Internship 1 dan Internship 2
 
@@ -294,22 +294,18 @@ Internship dikelola sebagai track individual. Internship membutuhkan dua dosen p
 7. Bagian keterangan bawah menyesuaikan track mahasiswa.
 8. Tanggal export menggunakan format Bandung, tanggal bulan tahun saat export.
 
-### 9.8 Upload Laporan Sidang
+### 9.8 Luaran dan laporan sidang
 
-1. Mahasiswa dapat upload laporan hanya jika syarat bimbingan terpenuhi.
-2. Mahasiswa mengisi judul laporan, link laporan, dan link luaran.
-3. Link luaran adalah satu link Google Drive yang dapat berisi semua artefak.
-4. Untuk Proyek 2 dan Proyek 3, sistem tidak memecah input per artefak.
-5. Dosen pembimbing meninjau laporan dan luaran.
-6. Dosen dapat approve atau reject.
-7. Jika laporan disetujui dan bimbingan mencukupi, mahasiswa eligible untuk dijadwalkan sidang.
+1. Mahasiswa mengirim luaran sesuai konfigurasi periode. Setiap luaran memiliki jenis pengiriman dan status pemeriksaan sendiri.
+2. Pembimbing memeriksa masing-masing luaran. Luaran wajib aktif yang dikenali sebagai laporan dapat memenuhi syarat laporan setelah disetujui.
+3. Persetujuan laporan pada alur lama tetap diperhitungkan. Semua luaran wajib aktif juga harus disetujui.
 
 ### 9.9 Penjadwalan Sidang
 
 1. Koordinator membuka menu jadwal sidang.
 2. Sistem hanya menampilkan mahasiswa atau kelompok yang eligible.
-3. Eligible berarti laporan sidang sudah approved dan jumlah bimbingan approved memenuhi syarat.
-4. Koordinator memilih tanggal, jam, ruangan, pembimbing, dan penguji.
+3. Kelayakan memerlukan minimal delapan bimbingan disetujui, laporan disetujui dan seluruh luaran wajib aktif disetujui.
+4. Koordinator memilih tanggal, jam, ruangan dan penguji utama. Pembimbing mengikuti penugasan mahasiswa.
 5. Sistem menolak jadwal bila ada bentrok pada tanggal dan jam yang sama untuk dosen yang sama.
 6. Sistem juga harus mencegah bentrok ruangan bila tanggal dan jam sama.
 7. Untuk proyek berkelompok, jadwal tampil sebagai kelompok.
@@ -317,19 +313,16 @@ Internship dikelola sebagai track individual. Internship membutuhkan dua dosen p
 
 ### 9.10 Sidang, Nilai, dan Hasil Akhir
 
-1. Setelah sidang, dosen/penguji menginput nilai dan catatan.
-2. Sistem menghitung atau menyimpan hasil akhir berdasarkan aturan akademik.
-3. Status hasil dapat berupa lulus, revisi, atau tidak lulus.
-4. Mahasiswa dapat melihat nilai dan hasil akhir.
-5. Jika revisi, mahasiswa masuk flow revisi sidang.
+1. Koordinator menetapkan bobot penguji utama per periode. Bobot bawaan 60% dan sisanya dibagi rata kepada pembimbing. Penyimpanan nilai pertama atau penutupan periode mengunci bobot.
+2. Satu penguji utama dan satu pembimbing Proyek atau dua pembimbing Internship masing-masing mengisi nilai 0–100 per mahasiswa serta arahan untuk luaran yang perlu direvisi.
+3. Setelah semua nilai lengkap, penguji utama menetapkan hasil secara manual. Pilih **Lulus** jika tidak ada permintaan, **Lulus dengan Revisi** bila ada permintaan, atau **Tidak Lulus** dengan alasan.
+4. Mahasiswa melihat nilai akhir miliknya setelah lulus. Koordinator dan kaprodi memantau lewat **Rekap Nilai & Revisi**.
 
 ### 9.11 Revisi Sidang
 
-1. Mahasiswa dengan status revisi mengunggah dokumen revisi.
-2. Dosen atau penguji terkait meninjau revisi.
-3. Revisi dapat disetujui atau ditolak dengan catatan.
-4. Jika ditolak, mahasiswa memperbaiki dan upload ulang.
-5. Jika disetujui, status akhir dapat berubah menjadi selesai/lulus sesuai aturan.
+1. Mahasiswa melihat daftar gabungan luaran yang diminta penilai dan menyerahkan perbaikan sesuai jenis masing-masing. Satu kiriman per luaran berlaku untuk kelompok.
+2. Setiap peminta memeriksa versi terbaru luaran yang dimintanya. Pengembalian wajib disertai alasan.
+3. Pengiriman ulang mengulang persetujuan khusus untuk luaran tersebut. Setelah semua peminta menyetujui seluruh revisi, hasil berubah menjadi **Lulus** dan nilai gabungan terbit.
 
 ### 9.12 Notifikasi
 
@@ -720,8 +713,6 @@ Infrastructure:
 - Apakah tanda tangan pembimbing pada PDF cukup QR/signature internal atau perlu standar resmi kampus?
 - Apakah semua track memiliki minimal delapan bimbingan yang sama, atau ada pengecualian untuk internship?
 - Apakah RPL memiliki batas parallel repeat yang berbeda dari regular?
-- Apakah penguji sidang selalu satu penguji tambahan atau dapat lebih dari satu?
-- Apakah nilai akhir dihitung otomatis berdasarkan formula tertentu atau hanya disimpan manual?
 - Apakah email notification wajib untuk semua event atau hanya event kritis?
 
 ## 21. Kesimpulan
@@ -971,8 +962,8 @@ Alur utama: mahasiswa mengajukan proposal → koordinator memvalidasi proposal d
 | 6 | Bimbingan Online | Mahasiswa mencatat bimbingan dan mengunggah lampiran; dosen menyetujui atau menolak; ekspor PDF | Catatan bimbingan, lampiran, status, tanda tangan | Sensitif |
 | 7 | Laporan Sidang dan Luaran | Mahasiswa mengunggah laporan dan luaran; dosen menyetujui | Berkas laporan, tautan luaran, status | Sensitif |
 | 8 | Penjadwalan Sidang | Koordinator membuat jadwal dengan validasi bentrok tanggal, jam, ruangan, pembimbing, dan penguji | Jadwal sidang, penguji, ruangan | Sensitif |
-| 9 | Penetapan Hasil Sidang | Penguji, koordinator, dan kaprodi menetapkan hasil sidang | Hasil sidang, catatan sidang | Sensitif |
-| 10 | Revisi Sidang | Mahasiswa mengunggah revisi; dosen dan koordinator memverifikasi | Berkas revisi, status verifikasi | Sensitif |
+| 9 | Penetapan Hasil Sidang | Penguji utama memfinalisasi hasil setelah semua penilai memberi nilai | Hasil sidang, catatan sidang | Sensitif |
+| 10 | Revisi Sidang | Mahasiswa mengirim revisi per luaran dan setiap peminta memeriksa versi terakhir | Berkas revisi, status verifikasi | Sensitif |
 | 11 | Pengelolaan Periode | Koordinator dan kaprodi mengelola periode per track dan jalur | Periode akademik | Internal |
 | 12 | Notifikasi | Notifikasi dalam aplikasi dan email atas perubahan status | Notifikasi pengguna, log email | Internal |
 | 13 | Monitoring dan Audit | Statistik sistem, log aktivitas, log audit, log autentikasi | Log audit, log autentikasi, statistik | Sangat Sensitif |
@@ -4203,4 +4194,3 @@ Dokumentasi lengkap:
 
 
 ---
-

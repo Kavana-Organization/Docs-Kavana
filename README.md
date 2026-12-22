@@ -4,6 +4,7 @@
 
 - [Menjalankan Kavana secara lokal](ONBOARDING_LOKAL.md)
 - [Skema dan migrasi MySQL](Backend-Kavana/SKEMA_DAN_MIGRASI.md)
+- [Penilaian dan revisi sidang per luaran](Backend-Kavana/PENILAIAN_SIDANG.md)
 - [Autentikasi dan akses](Backend-Kavana/AUTH_DAN_AKSES.md)
 - [Menjalankan QA Kavana](Test-Kavana/QA_WORKFLOW.md)
 - [Deployment dan pemulihan](Infra-Kavana/DEPLOYMENT_DAN_PEMULIHAN.md)

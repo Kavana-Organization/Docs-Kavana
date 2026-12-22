@@ -82,8 +82,8 @@ Kavana menerapkan pemisahan tugas secara tegas (*Separation of Duties*) yang mem
 2. **Admin (`admin`):** Superuser administratif. Memiliki hak penuh atas data akun pengguna, master data dosen, log audit, dan monitoring sistem. **Secara eksplisit dilarang mengeksekusi keputusan akademik** (dikecualikan oleh rute `kaprodiOnly()`).
 3. **Kepala Program Studi (`kaprodi`):** Otoritas akademik tertinggi. Mewarisi seluruh rute dosen dan koordinator. Berwenang menetapkan koordinator multi-semester, mengelola periode, mengubah status mengulang, dan konversi track.
 4. **Koordinator Track (`koordinator`):** Dosen dengan tugas tambahan mengelola track/semester spesifik. Mewarisi rute dosen. Berwenang memvalidasi proposal, plotting pembimbing, menjadwalkan sidang anti-bentrok, dan monitoring revisi.
-5. **Dosen Penguji (`penguji`):** Dosen yang ditugaskan dalam majelis sidang. Berwenang mengakses jadwal sidang yang diuji, menginput nilai komponen mutu (0–100), menetapkan keputusan kelulusan, dan memberikan catatan revisi. Mewarisi rute dosen pembimbing.
-6. **Dosen Pembimbing (`dosen`):** Tenaga pengajar akademik. Berwenang melihat mahasiswa bimbingannya, menyetujui/menolak logbook bimbingan, menyetujui laporan akhir sidang, dan menyetujui lembar revisi pasca-sidang.
+5. **Dosen Penguji (`penguji`)** menilai mahasiswa pada sesi yang ditugaskan, memilih luaran untuk direvisi dan memeriksa perbaikan yang dimintanya. Penguji utama memfinalisasi hasil.
+6. **Dosen Pembimbing (`dosen`)** meninjau bimbingan, laporan dan luaran. Sebagai penilai sidang, pembimbing memberi nilai per mahasiswa, dapat meminta revisi dan memeriksa luaran yang dimintanya.
 7. **Mahasiswa (`mahasiswa`):** Role dengan hak akses paling terbatas. Menerapkan isolasi kepemilikan data (*Data Ownership*): hanya dapat membaca dan memodifikasi entitas miliknya sendiri. Tidak memiliki hak hapus (*no delete permission*).
 
 ---
@@ -135,41 +135,27 @@ Kavana menerapkan pemisahan tugas secara tegas (*Separation of Duties*) yang mem
    * Sesi yang ditolak **tidak dihitung dalam progres kumulatif kelayakan sidang**. Mahasiswa wajib mengajukan sesi bimbingan pengganti.
    * **Threshold Prasyarat Sidang:** Mahasiswa wajib mengumpulkan **minimal 8 sesi bimbingan berstatus Approved**.
 
-### 4.5 Pengunggahan Laporan Akhir & Verifikasi Kelayakan Sidang
-1. Mahasiswa yang telah memenuhi ambang batas 8 bimbingan approved berhak membuka modul pengunggahan berkas laporan sidang.
-2. Mahasiswa mengisi:
-   * Tautan laporan sidang lengkap (PDF Google Drive).
-   * Satu link folder Google Drive yang memuat seluruh artefak luaran (source code, API doc, video demo, buku tutorial/jurnal).
-3. Dosen pembimbing meninjau draf laporan akhir dan luaran proyek.
-4. Dosen menyetujui laporan akhir sebagai rekomendasi resmi bahwa mahasiswa layak menempuh ujian sidang.
+### 4.5 Luaran, laporan akhir dan kelayakan sidang
 
-### 4.6 Penjadwalan Sidang Anti-Bentrok (Anti-Conflict Validation)
-1. Koordinator membuka modul penjadwalan sidang. Sistem secara otomatis menyaring kandidat: **hanya mahasiswa yang memiliki 8 bimbingan ACC dan laporan akhir berstatus Approved yang muncul di daftar kandidat**.
-2. Koordinator menentukan Tanggal, Jam Mulai, Jam Selesai, Ruangan Sidang (atau tautan virtual meeting), Dosen Penguji 1 (Ketua Penguji), dan Dosen Penguji 2.
-3. **Validasi Anti-Bentrok Sistemik (`SIDANG_CONFLICT_VALIDATION_PLAN.md`):**
-   Backend melakukan verifikasi silang pada rentang waktu (Jam Mulai s/d Jam Selesai):
-   * Menolak jadwal jika **Dosen Pembimbing** telah memiliki jadwal menguji/membimbing di ruangan/kelompok lain pada waktu yang sama.
-   * Menolak jadwal jika **Dosen Penguji 1 atau Penguji 2** telah terjadwal di sidang lain pada waktu yang sama.
-   * Menolak jadwal jika **Ruangan Sidang** telah dialokasikan untuk sidang kelompok lain pada waktu yang sama.
-4. Jadwal yang lolos validasi otomatis dipublikasikan ke kalender sidang dosen dan dashboard mahasiswa.
+Mahasiswa mengumpulkan luaran sesuai konfigurasi periode. Untuk memenuhi syarat sidang, mahasiswa perlu memiliki minimal delapan bimbingan yang disetujui, laporan yang disetujui dan persetujuan atas seluruh luaran wajib aktif. Laporan dapat berasal dari persetujuan laporan lama atau luaran wajib yang dikenali sebagai laporan.
 
-### 4.7 Penilaian Sidang & Penetapan Hasil Akhir
-1. Majelis dewan penguji (Penguji 1, Penguji 2, dan Dosen Pembimbing) melaksanakan sidang evaluasi.
-2. Masing-masing penguji memasukkan nilai angka (skala 0–100) pada 4 komponen rubrik:
-   * Presentasi & Sikap Profesional (Bobot 20%).
-   * Penguasaan Materi & Pemahaman Teori (Bobot 30%).
-   * Kualitas Produk / Kode / Web Services (Bobot 30%).
-   * Format & Kelengkapan Penulisan Dokumen (Bobot 20%).
-3. Sistem mengkalkulasi Nilai Akhir Mutu:
-   * Komposisi Nilai: (Nilai Pembimbing x 40%) + (Rata-rata Nilai Penguji x 60%).
-   * Konversi Huruf Mutu: >= 85 (A), 80–84 (AB), 70–79 (B), 65–69 (BC), 55–64 (C), 40–54 (D), < 40 (E).
-4. Keputusan Dewan Penguji: **Lulus Murni**, **Lulus dengan Catatan Revisi**, atau **Tidak Lulus (Sidang Ulang)**.
+### 4.6 Penjadwalan Sidang
+
+Koordinator memilih kelompok Proyek atau peserta Internship yang memenuhi syarat, menetapkan tanggal, jam dan ruangan, lalu menunjuk penguji utama. Sistem memeriksa bentrok ruangan dan seluruh penilai pada tanggal dan jam yang sama. Pembimbing mengikuti penugasan mahasiswa. Proyek melibatkan satu pembimbing dan Internship dua pembimbing.
+
+### 4.7 Penilaian Sidang dan Penetapan Hasil Akhir
+
+1. Koordinator menetapkan bobot penguji utama per periode di **Luaran Proyek**. Bobot bawaan 60% menghasilkan pembagian 60/40 untuk Proyek dan 60/20/20 untuk Internship. Bobot terkunci sejak nilai pertama disimpan atau periode selesai.
+2. Setiap penilai memberi satu angka 0–100 untuk setiap mahasiswa dan mencatat arahan pada luaran yang dipilihnya. Sistem menghitung nilai akhir dari nilai penguji utama dan rata-rata pembimbing sesuai bobot.
+3. Setelah semua nilai tersimpan, penguji utama memfinalisasi **Lulus** jika tidak ada permintaan, **Lulus dengan Revisi** jika ada permintaan, atau **Tidak Lulus** dengan alasan. Mahasiswa hanya melihat nilai akhirnya sendiri setelah lulus.
 
 ### 4.8 Monitoring Revisi Pasca-Sidang
-1. Mahasiswa dengan hasil "Lulus Revisi" menerima daftar catatan perbaikan dari dewan penguji.
-2. Batas waktu penyelesaian revisi ditetapkan **maksimal 14 hari kalender**.
-3. Mahasiswa mengunggah berkas laporan yang telah diperbaiki ke Google Drive dan mengajukan verifikasi.
-4. Dosen penguji dan pembimbing memeriksa berkas perbaikan dan memberikan approval revisi digital.
+
+1. Mahasiswa membuka **Revisi Sidang** dan mengirim setiap luaran yang diminta sesuai jenis asal. Anggota kelompok dapat mewakili kelompok.
+2. Melalui **Approve Revisi Sidang**, tiap peminta meninjau versi terbaru luaran miliknya. Jika dikembalikan dengan alasan, pengiriman ulang memerlukan persetujuan ulang semua peminta luaran itu.
+3. Setelah seluruh revisi disetujui, hasil berubah menjadi **Lulus**. Koordinator memantau melalui **Rekap Nilai & Revisi**.
+
+Lihat [panduan penilaian sidang](Backend-Kavana/PENILAIAN_SIDANG.md) untuk contoh hitungan, jenis pengiriman dan kontrak API.
 
 ### 4.9 Ekspor Formulir Bimbingan Resmi (PDF Generation)
 * Mahasiswa dan dosen dapat mengunduh formulir rekapitulasi bimbingan resmi berformat PDF.
@@ -196,8 +182,8 @@ Tabel matriks hak akses berikut merupakan aturan definitif yang berlaku pada ant
 | **Logbook Bimbingan (Sesi 1–8)**| C, R (Milik Sendiri) | R, U (ACC Sesi) | — | R | R | — | CRUD* |
 | **Laporan Akhir Sidang** | C, R (Milik Sendiri) | R, U (Rekomendasi) | R | R | R | — | CRUD* |
 | **Penjadwalan Sidang** | R (Jadwal Sendiri) | R (Jadwal Bimbingan)| R (Jadwal Diuji) | C, R, U | C, R, U | — | CRUD* |
-| **Nilai & Hasil Sidang** | R (Setelah Terbit) | R, U (Input Nilai) | R, U (Input Nilai)| R, U | C, R, U | — | CRUD* |
-| **Lembar Revisi Sidang** | C, R (Milik Sendiri) | R, U (ACC Revisi) | R, U (ACC Revisi)| R | R | — | CRUD* |
+| **Nilai & Hasil Sidang** | R (Nilai sendiri setelah lulus) | R, U (Nilai sendiri) | R, U (Nilai dan finalisasi jika utama) | R (Rekap), U (Bobot) | R (Rekap), U (Bobot sesuai cakupan) | — | Sesuai penugasan |
+| **Luaran Revisi Sidang** | C, R (Sesi sendiri) | R, U (Sebagai peminta) | R, U (Sebagai peminta) | R (Rekap) | R (Rekap) | — | Sesuai penugasan |
 | **Periode Akademik** | R | R | — | C, R, U (Track-nya)| C, R, U (Semua)| — | CRUD* |
 | **Penugasan Koordinator** | — | — | — | — | C, R, U, D | — | CRUD* |
 | **Manajemen User & Password** | — | — | — | — | — | R, U, D | CRUD* |
@@ -269,9 +255,9 @@ Basis data relasional MySQL `bimbingan_online` terdiri atas 19 tabel utama yang 
 5. **`kelompok` & `kelompok_anggota`:** Pengelompokan mahasiswa proyek (maksimal 2 anggota) beserta kode invite kelompok.
 6. **`proposal` & `dosen_pembimbing`:** Dokumen usulan judul proyek, tautan Google Drive, status verifikasi, dan penugasan resmi pembimbing.
 7. **`bimbingan` & `bimbingan_signature`:** Rekam jejak logbook mingguan sesi 1 sampai 8, catatan mahasiswa, approval dosen, dan tanda tangan digital QR Code.
-8. **`laporan_sidang`:** Berkas laporan akhir, satu link Google Drive untuk seluruh luaran/artefak, dan status approval pembimbing.
-9. **`sidang` & `sidang_penguji`:** Penjadwalan sidang anti-bentrok, alokasi ruangan, majelis penguji, komponen nilai, dan berita acara hasil ujian.
-10. **`revisi_sidang`:** Catatan perbaikan pasca-sidang, tautan berkas perbaikan, tenggat waktu H+14, dan status verifikasi revisi.
+8. **`laporan_sidang`** menyimpan laporan pada alur lama. `proyek_luaran` dan `proyek_luaran_submission` menyimpan definisi dan pengumpulan tiap luaran periode.
+9. **`sidang`** menyimpan jadwal, peserta, penugasan penilai, periode, slot bersama dan hasil sidang.
+10. **`penilaian_sidang`** menyimpan nilai, permintaan revisi, keputusan dan riwayat tinjauan per slot. Tabel `revisi_sidang` tetap digunakan untuk riwayat lama.
 11. **`audit_logs` & `auth_trackers`:** Pencatatan jejak audit aktivitas sistem, histori login, dan telemetri keamanan.
 12. **`developer_devices`:** Registrasi dan hashing token perangkat hardware untuk penguncian akses role developer.
 

@@ -39,6 +39,7 @@ Gunakan `snake_case` dan sebutkan entitas pemilik ID. Primary key memakai `id_<e
 | `laporan_sidang` | `id_laporan_sidang` | 038 |
 | `mahasiswa_track_enrollments` | `id_enrollment` | 038 |
 | `otp_codes` | `id_otp` | 038 |
+| `penilaian_sidang` | `id_penilaian_sidang` | 041 |
 | `penguji` | `id_penguji` | 038 |
 | `proyek_luaran` | `id_luaran` | 038 |
 | `proyek_luaran_submission` | `id_pengumpulan_luaran` | 038 |
@@ -75,6 +76,16 @@ Sebelum menghapus alias pada tahap lanjutan, audit query, seed, skrip operasiona
 
 Untuk backup yang dapat dipulihkan, gunakan `mysqldump` melalui runbook infra. Kolom virtual seperti alias `id` dan `aktif_pengundang` boleh ada di definisi tabel dan harus dikeluarkan dari daftar kolom `INSERT`. Jika export HeidiSQL memasukkan nilai eksplisit pada kolom virtual, buat export baru memakai jalur backup yang diuji.
 
+### Migrasi 041 untuk penilaian sidang
+
+Gunakan `Backend-Kavana/migrations/041_penilaian_sidang.sql` pada MySQL 8 setelah migrasi 040. Skrip ini dijalankan **sekali**. Sebelum menjalankannya, periksa apakah `jadwal_proyek.bobot_penguji`, `sidang.slot_id` atau tabel `penilaian_sidang` sudah ada. Jika hanya sebagian yang ada, periksa riwayat DDL dan pulihkan kondisi yang konsisten sebelum melanjutkan.
+
+1. Siapkan cadangan, uji pemulihan dan jeda penulisan jadwal sidang.
+2. Jalankan skrip pada basis data yang dituju. Periksa bobot bawaan 60 dan kolom baru `slot_id`, `jadwal_id` serta `pembimbing_kedua_id` pada tabel `sidang`.
+3. Skrip memetakan sidang `scheduled` atau `ongoing` yang memiliki satu pendaftaran aktif dengan periode untuk pasangan mahasiswa dan track. Baris anggota kelompok yang satu sesi berbagi `slot_id`. Keputusan sidang lama tetap pada alur lama.
+4. Periksa seluruh ID dalam keluaran `perlu_pemeriksaan`. Cocokkan periode, keanggotaan Proyek, penugasan pembimbing kedua Internship dan identitas penilai yang berbeda. Selesaikan ketidakjelasan sebelum membuka penilaian.
+5. Aktifkan backend dan frontend yang sesuai. Verifikasi akses penilai dan mahasiswa dengan [panduan penilaian sidang](PENILAIAN_SIDANG.md).
+
 ## Tambahan untuk ERD
 
 [ERD lama](../../SQL/kavana_erd.drawio) memberi konteks relasi inti. Tabel berikut melengkapi cakupannya.
@@ -84,5 +95,6 @@ Untuk backup yang dapat dipulihkan, gunakan `mysqldump` melalui runbook infra. K
 | `proyek_luaran` | Definisi luaran proyek | [Migrasi 032](../../nggk-tau-ini-apa/migrations/032_luaran_proyek.sql) |
 | `proyek_luaran_submission` | Pengumpulan luaran proyek | [Migrasi 032](../../nggk-tau-ini-apa/migrations/032_luaran_proyek.sql) |
 | `kelompok_undangan` | Undangan partner dan statusnya | [Migrasi 033](../../nggk-tau-ini-apa/migrations/033_kelompok_undangan.sql) |
+| `penilaian_sidang` | Satu dokumen JSON nilai, keputusan dan riwayat revisi per `slot_id` unik. Kolom `versi` mencegah perubahan memakai data usang | `041_penilaian_sidang.sql` |
 
 Gunakan SQL migrasi untuk melihat kolom dan foreign key. Untuk tabel terdaftar di [customId.js](../../nggk-tau-ini-apa/utils/customId.js), gunakan helper pembuat ID saat menambah baris dari aplikasi.
